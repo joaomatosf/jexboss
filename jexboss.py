@@ -103,6 +103,11 @@ except:
     logging.critical('Module ipaddress not installed. See details:', exc_info=traceback)
     exit(0)
 
+try:
+    input = raw_input  # Python 2
+except NameError:
+    pass  # Python 3
+
 global gl_interrupted
 gl_interrupted = False
 global gl_args
@@ -594,7 +599,7 @@ def auto_exploit(url, exploit_type):
                                        "   connection on your server or if your command was executed. \n"+ ENDC+
                                        "   Type [ENTER] to continue...\n")
                 # wait while enter is typed
-                input().lower() if version_info[0] >= 3 else raw_input().lower()
+                input()
                 return True
             else:
                 if exploit_type == 'Struts2':
@@ -621,7 +626,7 @@ def auto_exploit(url, exploit_type):
                                 "   Type [ENTER] to continue...\n" + ENDC)
         logging.error("Could not exploit the server %s automatically. HTTP Code: %s" %(url, result))
         # wait while enter is typed
-        input().lower() if version_info[0] >= 3 else raw_input().lower()
+        input()
         return False
 
 
@@ -632,12 +637,12 @@ def ask_for_reverse_host_and_port():
     # If not *nix (that is, if somethine like git bash on Rwindow$)
     if not sys.stdout.isatty():
         print_and_flush("   IP Address (RHOST): ", same_line=True)
-        host = input().lower() if version_info[0] >= 3 else raw_input().lower()
+        host = input().strip().lower()
         print_and_flush("   Port (RPORT): ", same_line=True)
-        port = input().lower() if version_info[0] >= 3 else raw_input().lower()
+        port = input().strip().lower()
     else:
-        host = input("   IP Address (RHOST): ").lower() if version_info[0] >= 3 else raw_input("   IP Address (RHOST): ").lower()
-        port = input("   Port (RPORT): ").lower() if version_info[0] >= 3 else raw_input("   Port (RPORT): ").lower()
+        host = input("   IP Address (RHOST): ").strip().lower()
+        port = input("   Port (RPORT): ").strip().lower()
 
     print ("")
     return str(host), str(port)
@@ -652,7 +657,7 @@ def get_host_port_reverse_params():
                                           "   Use option --cmd instead of --reverse-shell...\n" + ENDC +
                                     "   Type [ENTER] to continue...\n")
             # wait while enter is typed
-            input().lower() if version_info[0] >= 3 else raw_input().lower()
+            input()
             return None, None
 
         tokens = gl_args.reverse_host.split(":")
@@ -696,9 +701,9 @@ def shell_http_struts(url):
 
         if not sys.stdout.isatty():
             print_and_flush("Shell> ", same_line=True)
-            cmd = input() if version_info[0] >= 3 else raw_input()
+            cmd = input().strip()
         else:
-            cmd = input("Shell> ") if version_info[0] >= 3 else raw_input("Shell> ")
+            cmd = input("Shell> ").strip()
 
         if cmd == "exit":
             break
@@ -763,9 +768,9 @@ def shell_http(url, shell_type):
 
         if not sys.stdout.isatty():
             print_and_flush("Shell> ", same_line=True)
-            cmd = input() if version_info[0] >= 3 else raw_input()
+            cmd = input().strip()
         else:
-            cmd = input("Shell> ") if version_info[0] >= 3 else raw_input("Shell> ")
+            cmd = input("Shell> ").strip()
 
         if cmd == "exit":
             break
@@ -884,9 +889,9 @@ def main():
                                           "   Do you want to update now?")
             if not sys.stdout.isatty():
                 print_and_flush("   YES/no? ", same_line=True)
-                pick = input().lower() if version_info[0] >= 3 else raw_input().lower()
+                pick = input().strip().lower()
             else:
-                pick = input("   YES/no? ").lower() if version_info[0] >= 3 else raw_input("   YES/no? ").lower()
+                pick = input("   YES/no? ").strip().lower()
 
             print_and_flush(ENDC)
             if pick != "no":
@@ -924,9 +929,9 @@ def main():
                           RED + "   Continue only if you have permission!" + ENDC)
                     if not sys.stdout.isatty():
                         print_and_flush("   yes/NO? ", same_line=True)
-                        pick = input().lower() if version_info[0] >= 3 else raw_input().lower()
+                        pick = input().strip().lower()
                     else:
-                        pick = input("   yes/NO? ").lower() if version_info[0] >= 3 else raw_input("   yes/NO? ").lower()
+                        pick = input("   yes/NO? ").strip().lower()
 
                     if pick == "yes":
                         auto_exploit(url, vector)
